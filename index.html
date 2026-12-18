@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阿真 · 工程实践手记</title>
+  <meta name="description" content="阿真的个人工程实践手记，收录嵌入式、物联网与数据分析的课程项目。">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <header class="site-header" id="top">
+    <div class="frame header-inner">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">AZ</span><span>阿真 <span class="brand-divider">/</span> 工程实践手记</span></a>
+      <nav aria-label="主导航">
+        <a href="#projects">实践项目</a>
+        <a href="#notes">实践手记</a>
+        <a href="#about">关于我</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="frame hero-inner">
+        <p class="hero-category">嵌入式 <span>·</span> 物联网 <span>·</span> 数据分析</p>
+        <h1 id="hero-title">工程实践手记</h1>
+        <p class="hero-description">我是阿真。这里记录我的课程项目，以及每个项目从搭建到验证时遇到的问题。</p>
+        <a class="action" href="#projects">浏览实践项目 <span aria-hidden="true">↘</span></a>
+      </div>
+    </section>
+
+    <section class="section frame" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <h2 id="projects-title">实践项目</h2>
+        <p>按领域浏览，查看每个项目的实现思路。</p>
+      </div>
+      <div class="project-tools">
+        <div class="filters" role="group" aria-label="按领域筛选" hidden>
+          <button type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button type="button" data-filter="embedded" aria-pressed="false">嵌入式</button>
+          <button type="button" data-filter="iot" aria-pressed="false">物联网</button>
+          <button type="button" data-filter="data" aria-pressed="false">数据分析</button>
+        </div>
+        <p id="project-count" role="status" hidden></p>
+      </div>
+      <div class="project-grid">
+        <article class="project" data-category="embedded">
+          <div class="project-visual visual-chip" aria-hidden="true">
+            <span class="chip-traces"></span><span class="chip">STM32<small>F103</small></span>
+          </div>
+          <div class="card-body">
+            <p class="meta">嵌入式 <span>·</span> STM32</p>
+            <h3>门锁与闹钟</h3>
+            <p>用矩阵键盘和 LCD 组织输入与反馈，由舵机和蜂鸣器执行开锁和提醒。</p>
+            <details>
+              <summary>查看项目思路</summary>
+              <p>先用独立输入确认行列扫描，再检查 LCD、指示灯和蜂鸣器。舵机按 20 ms 的 PWM 周期驱动，联调时依次验证密码正确、错误和到时提醒三条路径。</p>
+            </details>
+          </div>
+        </article>
+        <article class="project" data-category="iot">
+          <div class="project-visual visual-iot" aria-hidden="true">
+            <span class="packet">设备</span><span class="packet-link"></span><span class="packet">MQTT</span><span class="packet-link"></span><span class="packet">平台</span>
+          </div>
+          <div class="card-body">
+            <p class="meta">物联网 <span>·</span> ThingsBoard</p>
+            <h3>机房环境监控</h3>
+            <p>用模拟设备上报温湿度和风扇数据，在平台中组织仪表盘与告警规则。</p>
+            <details>
+              <summary>查看项目思路</summary>
+              <p>先核对设备连接和平台收到的字段，再构造越限及恢复数据，分别检查告警触发和清除，便于定位设备、传输或规则节点的问题。</p>
+            </details>
+          </div>
+        </article>
+        <article class="project" data-category="data">
+          <div class="project-visual visual-data" aria-hidden="true">
+            <div class="spark-bars"><i></i><i></i><i></i><i></i><i></i></div><span class="chart-caption">KNN <b>/</b> TREE</span>
+          </div>
+          <div class="card-body">
+            <p class="meta">数据分析 <span>·</span> Python</p>
+            <h3>车辆数据分类</h3>
+            <p>对比 KNN 和决策树，观察特征选择和数据划分对评估结果的影响。</p>
+            <details>
+              <summary>查看项目思路</summary>
+              <p>围绕 Popularity 做分类实验，先排查品牌、车型与标签之间的关联。比较模型时使用一致的数据划分，在训练集上选择参数，并记录测试集准确率。</p>
+            </details>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="notes section" id="notes" aria-labelledby="notes-title">
+      <div class="frame notes-inner">
+        <div class="section-heading">
+          <h2 id="notes-title">实践手记</h2>
+          <p>调试时值得写下来的几个问题。</p>
+        </div>
+        <div class="notes-list">
+          <article><p class="meta">嵌入式</p><h3>先核对引脚，再查程序</h3><p>将原理图端口、CubeMX 引脚分配和代码中的 GPIO 宏放在一起核对。输入、显示、执行器分开测试，出现异常时能更快缩小范围。</p></article>
+          <article><p class="meta">物联网</p><h3>用固定数值检查遥测链路</h3><p>先发送一组容易识别的温度和湿度，核对服务端字段与时间戳，再用固定越限值和正常值验证告警的两个状态。</p></article>
+          <article><p class="meta">数据分析</p><h3>检查特征是否暴露了标签</h3><p>比较得分前，先查看标签在品牌和车型分组内的分布。去掉可能让模型直接猜中标签的字段后，再用同一测试集比较模型。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section frame about" id="about" aria-labelledby="about-title">
+      <div class="section-heading"><h2 id="about-title">关于我</h2></div>
+      <p>我是阿真，平时关注单片机、设备接入和数据分析。做课程项目时，我会记下接线、配置和测试步骤，方便下一次复现。</p>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="frame footer-inner"><p>阿真 · 工程实践手记</p><a href="#top">回到顶部 <span aria-hidden="true">↑</span></a></div>
+  </footer>
+</body>
+</html>
