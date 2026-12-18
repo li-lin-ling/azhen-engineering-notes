@@ -8,13 +8,15 @@
 
 ## 技术与目录
 
-页面使用 HTML、CSS 和原生 JavaScript。Linux 部署使用 Nginx。
+页面使用 HTML、CSS 和原生 JavaScript。首屏、花束筛选和购物袋使用本地 GSAP 3.15.1 实现动效，系统开启减少动态效果时自动跳过动效。Linux 部署使用 Nginx。
 
 | 路径 | 内容 |
 | --- | --- |
 | `index.html` | 首页、花束目录、定制花礼、关于花房和购物袋 |
 | `assets/style.css` | 页面、响应式布局和购物袋样式 |
 | `assets/site.js` | 场合筛选、购物袋及订单预览 |
+| `assets/motion.js` | GSAP 动效与减少动态效果适配 |
+| `assets/vendor/gsap.min.js` | GSAP 浏览器发行版，见 [GSAP Standard License](https://gsap.com/standard-license/) |
 | `assets/flowers/` | 花束照片，原图由作品作者提供 |
 | `assets/favicon.png` | 花房浏览器图标 |
 

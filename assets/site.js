@@ -136,7 +136,7 @@ function setQuantity(id, quantity) {
 
 filters.addEventListener("click", (event) => {
   const button = event.target.closest("button[data-filter]");
-  if (!button) return;
+  if (!button || button.getAttribute("aria-pressed") === "true") return;
 
   const category = button.dataset.filter;
   for (const option of filters.querySelectorAll("button")) {
@@ -149,6 +149,7 @@ filters.addEventListener("click", (event) => {
     if (matches) shown += 1;
   }
   filterStatus.textContent = `显示 ${shown} 款花束`;
+  filters.dispatchEvent(new Event("catalog:filtered"));
 });
 
 catalog.addEventListener("click", (event) => {
