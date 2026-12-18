@@ -16,6 +16,7 @@
 | `assets/style.css` | 版面、响应式和组件样式 |
 | `assets/site.js` | 项目筛选和计数 |
 | `assets/circuit.webp` | 首屏电路照片 |
+| `assets/favicon.png` | 浏览器标签页图标 |
 
 ## Linux 部署
 
