@@ -108,6 +108,9 @@ h2 { font: 700 clamp(1.8rem, 3.8vw, 2.8rem)/1.2 var(--serif); letter-spacing: -.
 .quantity span { min-width: 20px; text-align: center; font-size: .84rem; }
 #order-form label { display: block; font-size: .88rem; margin-bottom: 5px; }
 #gift-note { display: block; width: 100%; border: 1px solid var(--line); border-radius: 3px; color: var(--ink); background: white; padding: 7px 9px; resize: vertical; }
+.pickup-label { margin-top: 12px; }
+#pickup-date { display: block; width: 100%; min-height: 40px; padding: 6px 9px; border: 1px solid var(--line); border-radius: 3px; background: white; color: var(--ink); font: inherit; }
+#pickup-date:focus-visible { outline: 2px solid var(--berry); outline-offset: 4px; }
 .bag-total { display: flex; justify-content: space-between; margin: 15px 0 9px; font-weight: 700; }
 #order-form .button { width: 100%; }
 #order-preview { margin-top: 16px; padding: 12px; background: var(--rose); border-radius: 4px; overflow-wrap: anywhere; }

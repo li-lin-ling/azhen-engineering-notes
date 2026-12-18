@@ -9,6 +9,7 @@ const bagItems = document.querySelector("#bag-items");
 const emptyBag = document.querySelector("#empty-bag");
 const orderForm = document.querySelector("#order-form");
 const note = document.querySelector("#gift-note");
+const pickupDate = document.querySelector("#pickup-date");
 const subtotal = document.querySelector("#bag-total");
 const preview = document.querySelector("#order-preview");
 const status = document.querySelector("#shop-status");
@@ -26,6 +27,12 @@ const products = new Map(cards.map((card) => [
 
 const quantities = new Map();
 let statusTimer;
+
+const today = new Date();
+const year = today.getFullYear();
+const month = String(today.getMonth() + 1).padStart(2, "0");
+const day = String(today.getDate()).padStart(2, "0");
+pickupDate.min = `${year}-${month}-${day}`;
 
 try {
   const saved = JSON.parse(localStorage.getItem(storageKey) ?? "{}");
@@ -179,14 +186,16 @@ orderForm.addEventListener("submit", (event) => {
   breakdown.textContent = `${items.join("、")}，合计 ${subtotal.value}。`;
   const remark = document.createElement("p");
   remark.textContent = note.value.trim() ? `卡片留言　${note.value.trim()}` : "未填写卡片留言";
+  const pickup = document.createElement("p");
+  pickup.textContent = pickupDate.value ? `取花日期　${pickupDate.value}` : "未选择取花日期";
   const explanation = document.createElement("p");
   explanation.textContent = "这是演示订单，内容仅在当前页面展示。";
-  preview.replaceChildren(title, breakdown, remark, explanation);
+  preview.replaceChildren(title, breakdown, remark, pickup, explanation);
   preview.hidden = false;
   preview.scrollIntoView({ block: "nearest" });
 });
 
-note.addEventListener("input", () => { preview.hidden = true; });
+orderForm.addEventListener("input", () => { preview.hidden = true; });
 for (const control of catalog.querySelectorAll(".add")) control.hidden = false;
 filters.hidden = false;
 bagTrigger.hidden = false;
