@@ -1,31 +1,33 @@
 # 花房
 
-花艺主题网站。目录支持按生日、纪念日和日常场合筛选，点击花束的照片或名称即可打开详情。目录和详情页共用购物袋，支持调整数量、填写卡片留言和预览订单。
+花艺主题网站。用户可以按生日、纪念日和日常场合筛选花束，进入独立详情页查看价格、色系和包装，再加入共用购物袋。
 
-## 本地打开
+## 访问方式
 
-解压源码后，用现代浏览器打开 `index.html`。页面和图片可以离线加载。购物袋数量会保存在当前浏览器中。订单预览在本地生成。
+- 线上课程部署：[http://192.168.190.31/](http://192.168.190.31/)
+- 公开源码：[GitHub 仓库](https://github.com/li-lin-ling/azhen-engineering-notes)
+- 本地离线：解压源码 ZIP，用浏览器打开 `index.html`。每款花束的详情使用 `bouquet.html?id=产品编号`。
 
-## 技术与目录
+部署地址为 VMware Ubuntu NAT 虚拟机地址，不是公网地址。宿主机和虚拟机需要处于同一网络。
 
-页面使用 HTML、CSS 和原生 JavaScript。首屏、花束筛选和购物袋使用本地 GSAP 3.15.1 实现动效，系统开启减少动态效果时自动跳过动效。Linux 部署使用 Nginx。
+## 目录
 
-| 路径 | 内容 |
+| 路径 | 说明 |
 | --- | --- |
-| `index.html` | 首页、花束目录和定制花礼 |
-| `bouquet.html` | 花束详情，通过 `?id=...` 打开指定花束 |
-| `assets/style.css` | 页面、响应式布局和购物袋样式 |
-| `assets/site.js` | 场合筛选、购物袋及订单预览 |
-| `assets/bouquets.js`、`assets/bouquet-detail.js` | 花束资料及详情展示 |
-| `assets/motion.js` | GSAP 动效与减少动态效果适配 |
-| `assets/vendor/gsap.min.js` | GSAP 浏览器发行版，见 [GSAP Standard License](https://gsap.com/standard-license/) |
-| `assets/flowers/` | 花束照片，原图由作品作者提供 |
-| `assets/favicon.png` | 花房浏览器图标 |
+| `index.html` | 首页、花束目录与定制花礼 |
+| `bouquet.html` | 根据产品编号展示独立花束详情 |
+| `assets/bouquets.js` | 花束名称、价格、色系和详情文字 |
+| `assets/bouquet-detail.js` | 详情页渲染 |
+| `assets/site.js` | 花束筛选、跨页面购物袋与订单预览 |
+| `assets/motion.js` | GSAP 入场和交互动效 |
+| `assets/vendor/gsap.min.js` | 本地 GSAP 浏览器发行版 |
+| `assets/flowers/` | 花店和花束照片 |
+| `assets/style.css` | 响应式页面与购物袋样式 |
 
-## Linux 部署
+## 技术与部署
 
-1. 在 Linux 上安装并启动 Nginx。
-2. 将 `index.html`、`bouquet.html` 和整个 `assets/` 放到同一个目录，例如 `/var/www/azhen`。
-3. 将 Nginx 站点的 `root` 指向该目录，`index` 设置为 `index.html`。
-4. 执行 `sudo nginx -t` 检查配置，再执行 `sudo systemctl reload nginx`。
-5. 用浏览器打开服务器地址，点击一款花束，检查详情和购物袋。
+网站由 HTML、CSS、原生 JavaScript、GSAP 与 Nginx 构成，不使用构建工具或在线资源依赖。
+
+将 `index.html`、`bouquet.html` 和 `assets/` 放在 Nginx 站点的同一根目录。修改站点后，用 `sudo nginx -t` 检查配置，再执行 `sudo systemctl reload nginx`。
+
+购物袋使用浏览器本地存储，只生成订单预览，不连接收款或订单后台。
