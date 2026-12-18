@@ -1,31 +1,27 @@
-# 工程实践手记
+# 阿真花房
 
-「工程实践手记」是阿真的个人课程作品集，收录嵌入式、物联网与数据分析的项目案例和调试记录。
+个人花艺主题网站。花束目录支持按生日、纪念日和日常场合筛选。购物袋支持调整数量、填写卡片留言并显示订单预览。
 
 ## 本地打开
 
-解压源码并打开 `index.html` 即可使用。项目筛选、详情展开和站内导航可离线运行。运行时只需要现代浏览器。
+解压源码后，用现代浏览器打开 `index.html`。页面和图片可以离线加载。购物袋数量会保存在当前浏览器中。订单预览在本地生成。
 
 ## 技术与目录
 
-使用 HTML、CSS 与原生 JavaScript。Linux 部署时由 Nginx 提供静态文件。
+页面使用 HTML、CSS 和原生 JavaScript。Linux 部署使用 Nginx。
 
-| 路径 | 用途 |
+| 路径 | 内容 |
 | --- | --- |
-| `index.html` | 个人简介、项目、实践手记和关于我 |
-| `assets/style.css` | 版面、响应式和组件样式 |
-| `assets/site.js` | 项目筛选和计数 |
-| `assets/circuit.webp` | 首屏电路照片 |
-| `assets/favicon.png` | 浏览器标签页图标 |
+| `index.html` | 首页、花束目录、定制花礼、关于花房和购物袋 |
+| `assets/style.css` | 页面、响应式布局和购物袋样式 |
+| `assets/site.js` | 场合筛选、购物袋及订单预览 |
+| `assets/flowers/` | 花束照片，原图由作品作者提供 |
+| `assets/favicon.png` | 花房浏览器图标 |
 
 ## Linux 部署
 
 1. 在 Linux 上安装并启动 Nginx。
-2. 将 `index.html` 与整个 `assets/` 放入同一个 Web 根目录，例如 `/var/www/azhen`。
+2. 将 `index.html` 和整个 `assets/` 放到同一个目录，例如 `/var/www/azhen`。
 3. 将 Nginx 站点的 `root` 指向该目录，`index` 设置为 `index.html`。
-4. 运行 `sudo nginx -t` 并在检查通过后运行 `sudo systemctl reload nginx`。
-5. 在浏览器中打开服务器地址。首页加载后检查分类筛选和项目详情。
-
-## 图片来源
-
-首屏电路照片来自 Unsplash，已转换为 WebP。项目示意图由 HTML 和 CSS 绘制。[照片原图](https://images.unsplash.com/photo-1518770660439-4636190af475) · [Unsplash License](https://unsplash.com/license)
+4. 执行 `sudo nginx -t` 检查配置，再执行 `sudo systemctl reload nginx`。
+5. 用浏览器打开服务器地址，检查花束目录、购物袋和订单预览。
