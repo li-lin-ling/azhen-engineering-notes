@@ -118,10 +118,7 @@ h2 { font: 700 clamp(2rem, 4vw, 3.22rem)/1.15 var(--serif); letter-spacing: -.05
 .quantity button:hover { background: var(--rose); }
 .quantity span { min-width: 18px; text-align: center; font-size: .84rem; }
 #order-form label { display: block; margin-bottom: 5px; font-size: .89rem; }
-#gift-note, #pickup-date { display: block; width: 100%; padding: 7px 10px; border: 1px solid var(--line); border-radius: 4px; background: white; color: var(--ink); }
-#gift-note { resize: vertical; }
-#pickup-date { min-height: 43px; }
-.pickup-label { margin-top: 13px; }
+#gift-note { display: block; width: 100%; padding: 7px 10px; border: 1px solid var(--line); border-radius: 4px; background: white; color: var(--ink); resize: vertical; }
 .bag-total { display: flex; justify-content: space-between; margin: 16px 0 10px; color: var(--berry-dark); font-weight: 700; }
 #order-form .button { width: 100%; }
 #order-preview { margin-top: 15px; padding: 13px; border-radius: 5px; background: var(--rose); overflow-wrap: anywhere; }
