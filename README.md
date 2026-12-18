@@ -21,6 +21,7 @@
 | `assets/site.js` | 花束筛选、跨页面购物袋与订单预览 |
 | `assets/motion.js` | GSAP 入场和交互动效 |
 | `assets/vendor/gsap.min.js` | 本地 GSAP 浏览器发行版 |
+| `assets/favicon.png` | 浏览器标签图标 |
 | `assets/flowers/` | 花店和花束照片 |
 | `assets/style.css` | 响应式页面与购物袋样式 |
 
