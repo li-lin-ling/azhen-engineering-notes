@@ -176,9 +176,7 @@ orderForm.addEventListener("submit", (event) => {
   breakdown.textContent = `${items.join("、")}，合计 ${subtotal.value}。`;
   const remark = document.createElement("p");
   remark.textContent = note.value.trim() ? `卡片留言　${note.value.trim()}` : "未填写卡片留言";
-  const explanation = document.createElement("p");
-  explanation.textContent = "这是演示订单，内容仅在当前页面展示。";
-  preview.replaceChildren(title, breakdown, remark, explanation);
+  preview.replaceChildren(title, breakdown, remark);
   preview.hidden = false;
   preview.scrollIntoView({ block: "nearest" });
 });
