@@ -1,6 +1,6 @@
-# 阿真花房
+# 花房
 
-个人花艺主题网站。花束目录支持按生日、纪念日和日常场合筛选。购物袋支持调整数量、填写卡片留言和预览订单。
+花艺主题网站。目录支持按生日、纪念日和日常场合筛选，点击花束的照片或名称即可打开详情。目录和详情页共用购物袋，支持调整数量、填写卡片留言和预览订单。
 
 ## 本地打开
 
@@ -12,9 +12,11 @@
 
 | 路径 | 内容 |
 | --- | --- |
-| `index.html` | 首页、花束目录、定制花礼、关于花房和购物袋 |
+| `index.html` | 首页、花束目录和定制花礼 |
+| `bouquet.html` | 花束详情，通过 `?id=...` 打开指定花束 |
 | `assets/style.css` | 页面、响应式布局和购物袋样式 |
 | `assets/site.js` | 场合筛选、购物袋及订单预览 |
+| `assets/bouquets.js`、`assets/bouquet-detail.js` | 花束资料及详情展示 |
 | `assets/motion.js` | GSAP 动效与减少动态效果适配 |
 | `assets/vendor/gsap.min.js` | GSAP 浏览器发行版，见 [GSAP Standard License](https://gsap.com/standard-license/) |
 | `assets/flowers/` | 花束照片，原图由作品作者提供 |
@@ -23,7 +25,7 @@
 ## Linux 部署
 
 1. 在 Linux 上安装并启动 Nginx。
-2. 将 `index.html` 和整个 `assets/` 放到同一个目录，例如 `/var/www/azhen`。
+2. 将 `index.html`、`bouquet.html` 和整个 `assets/` 放到同一个目录，例如 `/var/www/azhen`。
 3. 将 Nginx 站点的 `root` 指向该目录，`index` 设置为 `index.html`。
 4. 执行 `sudo nginx -t` 检查配置，再执行 `sudo systemctl reload nginx`。
-5. 用浏览器打开服务器地址，检查花束目录、购物袋和订单预览。
+5. 用浏览器打开服务器地址，点击一款花束，检查详情和购物袋。

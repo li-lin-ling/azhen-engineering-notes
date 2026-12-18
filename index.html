@@ -3,27 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="阿真花房，浏览生日、纪念日和日常花束，挑选花礼并预览订单。">
+  <meta name="description" content="花房，浏览生日、纪念日和日常花束，挑选花礼并预览订单。">
   <meta name="theme-color" content="#faf6f0">
-  <title>阿真花房 · 鲜花与花礼</title>
+  <title>花房 · 鲜花与花礼</title>
   <link rel="icon" href="assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="assets/style.css">
-  <script src="assets/site.js?v=2" defer></script>
+  <link rel="stylesheet" href="assets/style.css?v=3">
+  <script src="assets/bouquets.js" defer></script>
+  <script src="assets/site.js?v=3" defer></script>
   <script src="assets/vendor/gsap.min.js" defer></script>
-  <script src="assets/motion.js" defer></script>
+  <script src="assets/motion.js?v=3" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">跳到正文</a>
   <header class="header">
     <div class="wrap header-row">
-      <a class="brand" href="#top" aria-label="阿真花房首页">
+      <a class="brand" href="#top" aria-label="花房首页">
         <span class="flower-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-        <span>阿真花房</span>
+        <span>花房</span>
       </a>
       <nav aria-label="主导航">
         <a href="#bouquets">花束目录</a>
         <a href="#gifts">定制花礼</a>
-        <a href="#about">关于花房</a>
       </nav>
       <button class="bag-trigger" type="button" data-bag-open aria-haspopup="dialog" hidden>
         <span class="bag-icon" aria-hidden="true"></span>
@@ -61,35 +61,47 @@
         </div>
       </div>
       <ul class="product-grid">
-        <li class="product" data-id="pink-letter" data-category="birthday" data-price="188">
-          <div class="product-media"><img src="assets/flowers/pink-letter.webp" width="675" height="900" alt="粉白花束搭配粉色包装与白色飘带" loading="lazy"><p class="occasion">生日</p></div>
-          <div class="product-info"><h3>粉色来信</h3><p class="price">¥188</p>
-            <button class="add" type="button" aria-label="将粉色来信加入购物袋" hidden><span aria-hidden="true">+</span> 加入购物袋</button></div>
+        <li class="product" data-id="pink-letter" data-category="birthday">
+          <a class="product-link" href="bouquet.html?id=pink-letter" aria-label="查看粉色来信详情">
+            <div class="product-media"><img src="assets/flowers/pink-letter.webp" width="675" height="900" alt="粉白花束搭配粉色包装与白色飘带" loading="lazy"><p class="occasion">生日</p></div>
+            <div class="product-info"><h3>粉色来信</h3><p class="price">¥188</p></div>
+          </a>
+          <div class="product-actions"><button class="add" data-add-bouquet type="button" aria-label="将粉色来信加入购物袋" hidden><span aria-hidden="true">+</span> 加入购物袋</button></div>
         </li>
-        <li class="product" data-id="cream-rose" data-category="anniversary" data-price="198">
-          <div class="product-media"><img src="assets/flowers/cream-rose.webp" width="675" height="900" alt="奶油色玫瑰配浅香槟色包装" loading="lazy"><p class="occasion">纪念日</p></div>
-          <div class="product-info"><h3>奶油玫瑰</h3><p class="price">¥198</p>
-            <button class="add" type="button" aria-label="将奶油玫瑰加入购物袋" hidden><span aria-hidden="true">+</span> 加入购物袋</button></div>
+        <li class="product" data-id="cream-rose" data-category="anniversary">
+          <a class="product-link" href="bouquet.html?id=cream-rose" aria-label="查看奶油玫瑰详情">
+            <div class="product-media"><img src="assets/flowers/cream-rose.webp" width="675" height="900" alt="奶油色玫瑰配浅香槟色包装" loading="lazy"><p class="occasion">纪念日</p></div>
+            <div class="product-info"><h3>奶油玫瑰</h3><p class="price">¥198</p></div>
+          </a>
+          <div class="product-actions"><button class="add" data-add-bouquet type="button" aria-label="将奶油玫瑰加入购物袋" hidden><span aria-hidden="true">+</span> 加入购物袋</button></div>
         </li>
-        <li class="product" data-id="field-breeze" data-category="everyday" data-price="128">
-          <div class="product-media"><img src="assets/flowers/field-breeze.webp" width="675" height="900" alt="浅蓝与浅黄相间的花束搭配浅绿包装" loading="lazy"><p class="occasion">日常</p></div>
-          <div class="product-info"><h3>山野微风</h3><p class="price">¥128</p>
-            <button class="add" type="button" aria-label="将山野微风加入购物袋" hidden><span aria-hidden="true">+</span> 加入购物袋</button></div>
+        <li class="product" data-id="field-breeze" data-category="everyday">
+          <a class="product-link" href="bouquet.html?id=field-breeze" aria-label="查看山野微风详情">
+            <div class="product-media"><img src="assets/flowers/field-breeze.webp" width="675" height="900" alt="浅蓝与浅黄相间的花束搭配浅绿包装" loading="lazy"><p class="occasion">日常</p></div>
+            <div class="product-info"><h3>山野微风</h3><p class="price">¥128</p></div>
+          </a>
+          <div class="product-actions"><button class="add" data-add-bouquet type="button" aria-label="将山野微风加入购物袋" hidden><span aria-hidden="true">+</span> 加入购物袋</button></div>
         </li>
-        <li class="product" data-id="soft-bloom" data-category="everyday" data-price="148">
-          <div class="product-media"><img src="assets/flowers/soft-bloom.webp" width="675" height="900" alt="浅粉浅绿的自然风花束配波点包装" loading="lazy"><p class="occasion">日常</p></div>
-          <div class="product-info"><h3>柔光时刻</h3><p class="price">¥148</p>
-            <button class="add" type="button" aria-label="将柔光时刻加入购物袋" hidden><span aria-hidden="true">+</span> 加入购物袋</button></div>
+        <li class="product" data-id="soft-bloom" data-category="everyday">
+          <a class="product-link" href="bouquet.html?id=soft-bloom" aria-label="查看柔光时刻详情">
+            <div class="product-media"><img src="assets/flowers/soft-bloom.webp" width="675" height="900" alt="浅粉浅绿的自然风花束配波点包装" loading="lazy"><p class="occasion">日常</p></div>
+            <div class="product-info"><h3>柔光时刻</h3><p class="price">¥148</p></div>
+          </a>
+          <div class="product-actions"><button class="add" data-add-bouquet type="button" aria-label="将柔光时刻加入购物袋" hidden><span aria-hidden="true">+</span> 加入购物袋</button></div>
         </li>
-        <li class="product" data-id="peach-fizz" data-category="birthday" data-price="168">
-          <div class="product-media"><img src="assets/flowers/peach-fizz.webp" width="675" height="900" alt="蜜桃粉色花束搭配浅色包装和蝴蝶结" loading="lazy"><p class="occasion">生日</p></div>
-          <div class="product-info"><h3>蜜桃气泡</h3><p class="price">¥168</p>
-            <button class="add" type="button" aria-label="将蜜桃气泡加入购物袋" hidden><span aria-hidden="true">+</span> 加入购物袋</button></div>
+        <li class="product" data-id="peach-fizz" data-category="birthday">
+          <a class="product-link" href="bouquet.html?id=peach-fizz" aria-label="查看蜜桃气泡详情">
+            <div class="product-media"><img src="assets/flowers/peach-fizz.webp" width="675" height="900" alt="蜜桃粉色花束搭配浅色包装和蝴蝶结" loading="lazy"><p class="occasion">生日</p></div>
+            <div class="product-info"><h3>蜜桃气泡</h3><p class="price">¥168</p></div>
+          </a>
+          <div class="product-actions"><button class="add" data-add-bouquet type="button" aria-label="将蜜桃气泡加入购物袋" hidden><span aria-hidden="true">+</span> 加入购物袋</button></div>
         </li>
-        <li class="product" data-id="rose-nocturne" data-category="anniversary" data-price="228">
-          <div class="product-media"><img src="assets/flowers/rose-nocturne.webp" width="675" height="900" alt="粉色玫瑰与深色叶材配棕红色包装" loading="lazy"><p class="occasion">纪念日</p></div>
-          <div class="product-info"><h3>玫瑰夜曲</h3><p class="price">¥228</p>
-            <button class="add" type="button" aria-label="将玫瑰夜曲加入购物袋" hidden><span aria-hidden="true">+</span> 加入购物袋</button></div>
+        <li class="product" data-id="rose-nocturne" data-category="anniversary">
+          <a class="product-link" href="bouquet.html?id=rose-nocturne" aria-label="查看玫瑰夜曲详情">
+            <div class="product-media"><img src="assets/flowers/rose-nocturne.webp" width="675" height="900" alt="粉色玫瑰与深色叶材配棕红色包装" loading="lazy"><p class="occasion">纪念日</p></div>
+            <div class="product-info"><h3>玫瑰夜曲</h3><p class="price">¥228</p></div>
+          </a>
+          <div class="product-actions"><button class="add" data-add-bouquet type="button" aria-label="将玫瑰夜曲加入购物袋" hidden><span aria-hidden="true">+</span> 加入购物袋</button></div>
         </li>
       </ul>
       <p class="sr-only" id="filter-status" role="status"></p>
@@ -110,12 +122,8 @@
         </div>
       </div>
     </section>
-    <section id="about" class="wrap about" aria-labelledby="about-title">
-      <h2 id="about-title">关于花房</h2>
-      <p>我是阿真。我喜欢用鲜花记录日常，也喜欢给不同的日子搭配颜色。这里是我的个人花艺网站，收录了几束想送给朋友和自己的花。</p>
-    </section>
   </main>
-  <footer class="footer"><div class="wrap footer-row"><a class="brand" href="#top" aria-label="阿真花房首页"><span class="flower-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>阿真花房</a><a href="#top">回到顶部 <span aria-hidden="true">↑</span></a></div></footer>
+  <footer class="footer"><div class="wrap footer-row"><a class="brand" href="#top" aria-label="花房首页"><span class="flower-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>花房</a><a href="#top">回到顶部 <span aria-hidden="true">↑</span></a></div></footer>
   <dialog class="bag" id="bag" aria-labelledby="bag-title">
     <header class="bag-head">
       <h2 id="bag-title">购物袋</h2>

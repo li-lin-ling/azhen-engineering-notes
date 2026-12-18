@@ -12,7 +12,7 @@
   const clearProps = "transform,opacity";
 
   media.add(motionQuery, () => {
-    if (window.scrollY < 96) {
+    if (document.querySelector(".hero") && window.scrollY < 96) {
       const intro = gsap.timeline({ defaults: { duration: 0.6, ease: "power2.out" } });
       intro
         .from(".hero-media img", { scale: 1.06, duration: 0.85, clearProps: "transform" }, 0)
@@ -49,10 +49,10 @@
       });
     }
 
-    filters.addEventListener("catalog:filtered", animateCatalog);
+    filters?.addEventListener("catalog:filtered", animateCatalog);
     bagTrigger.addEventListener("click", animateBag);
     return () => {
-      filters.removeEventListener("catalog:filtered", animateCatalog);
+      filters?.removeEventListener("catalog:filtered", animateCatalog);
       bagTrigger.removeEventListener("click", animateBag);
       catalogTween?.revert();
       bagTween?.revert();

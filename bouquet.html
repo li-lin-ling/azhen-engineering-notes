@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="查看花束照片、价格、色系和包装，再加入花房购物袋。">
+  <meta name="theme-color" content="#faf6f0">
+  <title>花束详情 · 花房</title>
+  <link rel="icon" href="assets/favicon.png" type="image/png">
+  <link rel="stylesheet" href="assets/style.css?v=3">
+  <script src="assets/bouquets.js" defer></script>
+  <script src="assets/bouquet-detail.js" defer></script>
+  <script src="assets/site.js?v=3" defer></script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/motion.js?v=3" defer></script>
+</head>
+<body id="top" class="detail-page">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html" aria-label="花房首页">
+        <span class="flower-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>花房</span>
+      </a>
+      <nav aria-label="主导航">
+        <a href="index.html#bouquets">花束目录</a>
+        <a href="index.html#gifts">定制花礼</a>
+      </nav>
+      <button class="bag-trigger" type="button" data-bag-open aria-haspopup="dialog" hidden>
+        <span class="bag-icon" aria-hidden="true"></span>
+        购物袋 <span class="bag-count" aria-label="0 束">0</span>
+      </button>
+    </div>
+  </header>
+  <main class="wrap detail-main" id="main">
+    <a class="text-link detail-back" href="index.html#bouquets"><span aria-hidden="true">←</span> 返回花束目录</a>
+    <article class="detail-layout" id="bouquet-detail" aria-labelledby="bouquet-name" hidden>
+      <div class="detail-media" id="bouquet-photo"></div>
+      <div class="detail-copy">
+        <p class="detail-occasion" id="bouquet-occasion"></p>
+        <h1 id="bouquet-name"></h1>
+        <p class="detail-price" id="bouquet-price"></p>
+        <p class="detail-description" id="bouquet-description"></p>
+        <dl class="detail-facts">
+          <div><dt>色系</dt><dd id="bouquet-palette"></dd></div>
+          <div><dt>包装</dt><dd id="bouquet-wrapping"></dd></div>
+        </dl>
+        <button class="button primary detail-add" type="button" data-add-bouquet hidden>加入购物袋 <span aria-hidden="true">+</span></button>
+      </div>
+    </article>
+    <section class="detail-empty" id="bouquet-unavailable">
+      <h1>花束详情暂不可用</h1>
+      <p>请返回花束目录，重新选择一款花束。</p>
+    </section>
+  </main>
+  <footer class="footer"><div class="wrap footer-row"><a class="brand" href="index.html" aria-label="花房首页"><span class="flower-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>花房</a><a href="#top">回到顶部 <span aria-hidden="true">↑</span></a></div></footer>
+  <dialog class="bag" id="bag" aria-labelledby="bag-title">
+    <header class="bag-head">
+      <h2 id="bag-title">购物袋</h2>
+      <form method="dialog"><button class="close" aria-label="关闭购物袋" autofocus>×</button></form>
+    </header>
+    <div class="bag-content">
+      <p id="empty-bag">购物袋里还没有花束。</p>
+      <ul id="bag-items" aria-label="已选花束"></ul>
+      <form id="order-form" hidden>
+        <label for="gift-note">卡片留言（选填）</label>
+        <textarea id="gift-note" maxlength="120" rows="3" placeholder="写下想对收花人说的话"></textarea>
+        <p class="bag-total"><span>合计</span><output id="bag-total"></output></p>
+        <button class="button primary" type="submit">预览订单 <span aria-hidden="true">↗</span></button>
+      </form>
+      <section id="order-preview" aria-live="polite" hidden></section>
+    </div>
+  </dialog>
+  <p id="shop-status" class="shop-status" role="status"></p>
+</body>
+</html>

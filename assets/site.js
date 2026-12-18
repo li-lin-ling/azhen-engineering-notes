@@ -1,5 +1,4 @@
-const catalog = document.querySelector(".product-grid");
-const cards = [...catalog.querySelectorAll(".product")];
+const cards = [...document.querySelectorAll(".product-grid .product")];
 const filters = document.querySelector(".filters");
 const filterStatus = document.querySelector("#filter-status");
 const bag = document.querySelector("#bag");
@@ -15,28 +14,23 @@ const status = document.querySelector("#shop-status");
 const storageKey = "azhen-flower-bag-v1";
 const maxQuantity = 20;
 
-const products = new Map(cards.map((card) => [
-  card.dataset.id,
-  {
-    name: card.querySelector("h3").textContent,
-    price: Number(card.dataset.price),
-    image: card.querySelector("img").getAttribute("src"),
-  },
-]));
-
+const products = bouquetProducts;
 const quantities = new Map();
 let statusTimer;
 
-try {
-  const saved = JSON.parse(localStorage.getItem(storageKey) ?? "{}");
-  for (const id of products.keys()) {
-    const quantity = saved?.[id];
-    if (Number.isInteger(quantity) && quantity >= 1 && quantity <= maxQuantity) {
-      quantities.set(id, quantity);
+function restoreBag() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) ?? "{}");
+    quantities.clear();
+    for (const id of products.keys()) {
+      const quantity = saved?.[id];
+      if (Number.isInteger(quantity) && quantity >= 1 && quantity <= maxQuantity) {
+        quantities.set(id, quantity);
+      }
     }
+  } catch {
+    // The session still works if the browser restricts storage on local files.
   }
-} catch {
-  // The session still works if the browser restricts storage on local files.
 }
 
 function announce(message) {
@@ -127,7 +121,7 @@ function setQuantity(id, quantity) {
   renderBag();
 }
 
-filters.addEventListener("click", (event) => {
+filters?.addEventListener("click", (event) => {
   const button = event.target.closest("button[data-filter]");
   if (!button || button.getAttribute("aria-pressed") === "true") return;
 
@@ -145,14 +139,16 @@ filters.addEventListener("click", (event) => {
   filters.dispatchEvent(new Event("catalog:filtered"));
 });
 
-catalog.addEventListener("click", (event) => {
-  const button = event.target.closest(".add");
+document.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-add-bouquet]");
   if (!button) return;
 
-  const id = button.closest(".product").dataset.id;
+  const id = button.closest("[data-id]")?.dataset.id;
+  const product = products.get(id);
+  if (!product) return;
   const current = quantities.get(id) ?? 0;
   setQuantity(id, current + 1);
-  if (current < maxQuantity) announce(`已将${products.get(id).name}加入购物袋`);
+  if (current < maxQuantity) announce(`已将${product.name}加入购物袋`);
 });
 
 bagTrigger.addEventListener("click", () => bag.showModal());
@@ -188,7 +184,20 @@ orderForm.addEventListener("submit", (event) => {
 });
 
 orderForm.addEventListener("input", () => { preview.hidden = true; });
-for (const control of catalog.querySelectorAll(".add")) control.hidden = false;
-filters.hidden = false;
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) {
+    restoreBag();
+    renderBag();
+  }
+});
+window.addEventListener("storage", (event) => {
+  if (event.key === storageKey || event.key === null) {
+    restoreBag();
+    renderBag();
+  }
+});
+for (const control of document.querySelectorAll("[data-add-bouquet]")) control.hidden = false;
+if (filters) filters.hidden = false;
 bagTrigger.hidden = false;
+restoreBag();
 renderBag();
