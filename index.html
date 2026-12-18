@@ -3,122 +3,123 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>阿真 · 工程实践手记</title>
-  <meta name="description" content="阿真的个人工程实践手记，收录嵌入式、物联网与数据分析的课程项目。">
-  <meta name="theme-color" content="#101925">
+  <meta name="description" content="阿真花房，浏览生日、纪念日和日常花束，挑选花礼并预览订单。">
+  <meta name="theme-color" content="#faf7f2">
+  <title>阿真花房 · 鲜花与花礼</title>
   <link rel="icon" href="assets/favicon.png" type="image/png">
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/site.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">跳到正文</a>
-  <header class="site-header" id="top">
-    <div class="frame header-inner">
-      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">AZ</span><span>阿真 <span class="brand-divider">/</span> 工程实践手记</span></a>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="header" id="top">
+    <div class="wrap header-row">
+      <a class="brand" href="#top" aria-label="阿真花房首页">
+        <span class="flower-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>阿真花房</span>
+      </a>
       <nav aria-label="主导航">
-        <a href="#projects">实践项目</a>
-        <a href="#notes">实践手记</a>
-        <a href="#about">关于我</a>
+        <a href="#bouquets">花束目录</a>
+        <a href="#gifts">定制花礼</a>
+        <a href="#about">关于花房</a>
       </nav>
+      <button class="bag-trigger" type="button" data-bag-open aria-haspopup="dialog" hidden>
+        <span class="bag-icon" aria-hidden="true"></span>
+        购物袋 <span class="bag-count" aria-label="0 束">0</span>
+      </button>
     </div>
   </header>
-
   <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="frame hero-inner">
-        <p class="hero-category">嵌入式 <span>·</span> 物联网 <span>·</span> 数据分析</p>
-        <h1 id="hero-title">工程实践手记</h1>
-        <p class="hero-description">我是阿真。这里记录我的课程项目，以及每个项目从搭建到验证时遇到的问题。</p>
-        <a class="action" href="#projects">浏览实践项目 <span aria-hidden="true">↘</span></a>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">把今天，<br><span>送成一束花。</span></h1>
+        <p>给生日、纪念日，或一个值得开心的普通日子，挑一束刚刚好的花。</p>
+        <a class="button primary" href="#bouquets">挑选花束 <span aria-hidden="true">↗</span></a>
       </div>
+      <figure class="hero-photo">
+        <img src="assets/flowers/hero.webp" width="1200" height="1500"
+          alt="手捧用米白包装纸包好的花束，搭配彩色郁金香与浅粉色花朵" fetchpriority="high">
+        <figcaption>春日花园</figcaption>
+      </figure>
     </section>
 
-    <section class="section frame" id="projects" aria-labelledby="projects-title">
-      <div class="section-heading">
-        <h2 id="projects-title">实践项目</h2>
-        <p>按领域浏览，查看每个项目的实现思路。</p>
-      </div>
-      <div class="project-tools">
-        <div class="filters" role="group" aria-label="按领域筛选" hidden>
+    <section id="bouquets" class="wrap catalog" aria-labelledby="catalog-title">
+      <div class="section-top">
+        <div><h2 id="catalog-title">花束目录</h2><p>按送花场合挑选，找到合适的颜色与心意。</p></div>
+        <div class="filters" role="group" aria-label="按场合筛选" hidden>
           <button type="button" data-filter="all" aria-pressed="true">全部</button>
-          <button type="button" data-filter="embedded" aria-pressed="false">嵌入式</button>
-          <button type="button" data-filter="iot" aria-pressed="false">物联网</button>
-          <button type="button" data-filter="data" aria-pressed="false">数据分析</button>
+          <button type="button" data-filter="birthday" aria-pressed="false">生日</button>
+          <button type="button" data-filter="anniversary" aria-pressed="false">纪念日</button>
+          <button type="button" data-filter="everyday" aria-pressed="false">日常</button>
         </div>
-        <p id="project-count" role="status" hidden></p>
       </div>
-      <div class="project-grid">
-        <article class="project" data-category="embedded">
-          <div class="project-visual visual-chip" aria-hidden="true">
-            <span class="chip-traces"></span><span class="chip">STM32<small>F103</small></span>
-          </div>
-          <div class="card-body">
-            <p class="meta">嵌入式 <span>·</span> STM32</p>
-            <h3>门锁与闹钟</h3>
-            <p>用矩阵键盘和 LCD 组织输入与反馈，由舵机和蜂鸣器执行开锁和提醒。</p>
-            <details>
-              <summary>查看项目思路</summary>
-              <p>先用独立输入确认行列扫描，再检查 LCD、指示灯和蜂鸣器。舵机按 20 ms 的 PWM 周期驱动，联调时依次验证密码正确、错误和到时提醒三条路径。</p>
-            </details>
-          </div>
-        </article>
-        <article class="project" data-category="iot">
-          <div class="project-visual visual-iot" aria-hidden="true">
-            <span class="packet">设备</span><span class="packet-link"></span><span class="packet">MQTT</span><span class="packet-link"></span><span class="packet">平台</span>
-          </div>
-          <div class="card-body">
-            <p class="meta">物联网 <span>·</span> ThingsBoard</p>
-            <h3>机房环境监控</h3>
-            <p>用模拟设备上报温湿度和风扇数据，在平台中组织仪表盘与告警规则。</p>
-            <details>
-              <summary>查看项目思路</summary>
-              <p>先核对设备连接和平台收到的字段，再构造越限及恢复数据，分别检查告警触发和清除，便于定位设备、传输或规则节点的问题。</p>
-            </details>
-          </div>
-        </article>
-        <article class="project" data-category="data">
-          <div class="project-visual visual-data" aria-hidden="true">
-            <div class="spark-bars"><i></i><i></i><i></i><i></i><i></i></div><span class="chart-caption">KNN <b>/</b> TREE</span>
-          </div>
-          <div class="card-body">
-            <p class="meta">数据分析 <span>·</span> Python</p>
-            <h3>车辆数据分类</h3>
-            <p>对比 KNN 和决策树，观察特征选择和数据划分对评估结果的影响。</p>
-            <details>
-              <summary>查看项目思路</summary>
-              <p>围绕 Popularity 做分类实验，先排查品牌、车型与标签之间的关联。比较模型时使用一致的数据划分，在训练集上选择参数，并记录测试集准确率。</p>
-            </details>
-          </div>
-        </article>
+      <ul class="product-grid">
+        <li class="product" data-id="pink-letter" data-category="birthday" data-price="188">
+          <img src="assets/flowers/pink-letter.webp" width="675" height="900" alt="粉白花束搭配粉色包装与白色飘带" loading="lazy">
+          <div class="product-info"><p class="occasion">生日</p><h3>粉色来信</h3><p class="price">¥188</p>
+            <button class="add" type="button" aria-label="将粉色来信加入购物袋" hidden><span aria-hidden="true">+</span> 加入购物袋</button></div>
+        </li>
+        <li class="product" data-id="cream-rose" data-category="anniversary" data-price="198">
+          <img src="assets/flowers/cream-rose.webp" width="675" height="900" alt="奶油色玫瑰配浅香槟色包装" loading="lazy">
+          <div class="product-info"><p class="occasion">纪念日</p><h3>奶油玫瑰</h3><p class="price">¥198</p>
+            <button class="add" type="button" aria-label="将奶油玫瑰加入购物袋" hidden><span aria-hidden="true">+</span> 加入购物袋</button></div>
+        </li>
+        <li class="product" data-id="field-breeze" data-category="everyday" data-price="128">
+          <img src="assets/flowers/field-breeze.webp" width="675" height="900" alt="浅蓝与浅黄相间的花束搭配浅绿包装" loading="lazy">
+          <div class="product-info"><p class="occasion">日常</p><h3>山野微风</h3><p class="price">¥128</p>
+            <button class="add" type="button" aria-label="将山野微风加入购物袋" hidden><span aria-hidden="true">+</span> 加入购物袋</button></div>
+        </li>
+        <li class="product" data-id="soft-bloom" data-category="everyday" data-price="148">
+          <img src="assets/flowers/soft-bloom.webp" width="675" height="900" alt="浅粉浅绿的自然风花束配波点包装" loading="lazy">
+          <div class="product-info"><p class="occasion">日常</p><h3>柔光时刻</h3><p class="price">¥148</p>
+            <button class="add" type="button" aria-label="将柔光时刻加入购物袋" hidden><span aria-hidden="true">+</span> 加入购物袋</button></div>
+        </li>
+        <li class="product" data-id="peach-fizz" data-category="birthday" data-price="168">
+          <img src="assets/flowers/peach-fizz.webp" width="675" height="900" alt="蜜桃粉色花束搭配浅色包装和蝴蝶结" loading="lazy">
+          <div class="product-info"><p class="occasion">生日</p><h3>蜜桃气泡</h3><p class="price">¥168</p>
+            <button class="add" type="button" aria-label="将蜜桃气泡加入购物袋" hidden><span aria-hidden="true">+</span> 加入购物袋</button></div>
+        </li>
+        <li class="product" data-id="rose-nocturne" data-category="anniversary" data-price="228">
+          <img src="assets/flowers/rose-nocturne.webp" width="675" height="900" alt="粉色玫瑰与深色叶材配棕红色包装" loading="lazy">
+          <div class="product-info"><p class="occasion">纪念日</p><h3>玫瑰夜曲</h3><p class="price">¥228</p>
+            <button class="add" type="button" aria-label="将玫瑰夜曲加入购物袋" hidden><span aria-hidden="true">+</span> 加入购物袋</button></div>
+        </li>
+      </ul>
+      <p class="sr-only" id="filter-status" role="status"></p>
+    </section>
+    <section id="gifts" class="gifts" aria-labelledby="gifts-title">
+      <div class="wrap gift-grid">
+        <div><h2 id="gifts-title">定制花礼</h2><p>挑选喜欢的花束后，可以在购物袋里写一段卡片留言。</p></div>
+        <dl>
+          <div><dt>送给谁</dt><dd>想庆祝生日，可以选明亮的粉色或蜜桃色。</dd></div>
+          <div><dt>喜欢的颜色</dt><dd>喜欢清淡色系，可以看看奶油玫瑰或柔光时刻。</dd></div>
+          <div><dt>想说的话</dt><dd>卡片上一两句话，就能写下一个人的心意。</dd></div>
+        </dl>
       </div>
     </section>
-
-    <section class="notes section" id="notes" aria-labelledby="notes-title">
-      <div class="frame notes-inner">
-        <div class="section-heading">
-          <h2 id="notes-title">实践手记</h2>
-          <p>调试时值得写下来的几个问题。</p>
-        </div>
-        <div class="notes-list">
-          <article class="release-note">
-            <p class="meta">部署</p>
-            <h3>用提交号核对上线版本</h3>
-            <p>发布前记录本地提交号。服务器执行快进拉取后，用该提交生成网页文件，再刷新浏览器检查新增内容。</p>
-          </article>
-          <article><p class="meta">嵌入式</p><h3>先核对引脚，再查程序</h3><p>将原理图端口、CubeMX 引脚分配和代码中的 GPIO 宏放在一起核对。输入、显示、执行器分开测试，出现异常时能更快缩小范围。</p></article>
-          <article><p class="meta">物联网</p><h3>用固定数值检查遥测链路</h3><p>先发送一组容易识别的温度和湿度，核对服务端字段与时间戳，再用固定越限值和正常值验证告警的两个状态。</p></article>
-          <article><p class="meta">数据分析</p><h3>检查特征是否暴露了标签</h3><p>比较得分前，先查看标签在品牌和车型分组内的分布。去掉可能让模型直接猜中标签的字段后，再用同一测试集比较模型。</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section frame about" id="about" aria-labelledby="about-title">
-      <div class="section-heading"><h2 id="about-title">关于我</h2></div>
-      <p>我是阿真，平时关注单片机、设备接入和数据分析。做课程项目时，我会记下接线、配置和测试步骤，方便下一次复现。</p>
+    <section id="about" class="wrap about" aria-labelledby="about-title">
+      <h2 id="about-title">关于花房</h2>
+      <p>我是阿真。我喜欢用鲜花记录日常，也喜欢给不同的日子搭配颜色。这里是我的个人花艺网站，收录了几束想送给朋友和自己的花。</p>
     </section>
   </main>
-  <footer class="site-footer">
-    <div class="frame footer-inner"><p>阿真 · 工程实践手记</p><a href="#top">回到顶部 <span aria-hidden="true">↑</span></a></div>
-  </footer>
+  <footer class="footer"><div class="wrap footer-row"><span>阿真花房</span><a href="#top">回到顶部 <span aria-hidden="true">↑</span></a></div></footer>
+  <dialog class="bag" id="bag" aria-labelledby="bag-title">
+    <header class="bag-head">
+      <h2 id="bag-title">购物袋</h2>
+      <form method="dialog"><button class="close" aria-label="关闭购物袋" autofocus>×</button></form>
+    </header>
+    <div class="bag-content">
+      <p id="empty-bag">购物袋里还没有花束。</p>
+      <ul id="bag-items" aria-label="已选花束"></ul>
+      <form id="order-form" hidden>
+        <label for="gift-note">卡片留言（选填）</label>
+        <textarea id="gift-note" maxlength="120" rows="3" placeholder="写下想对收花人说的话"></textarea>
+        <p class="bag-total"><span>合计</span><output id="bag-total"></output></p>
+        <button class="button primary" type="submit">预览订单 <span aria-hidden="true">↗</span></button>
+      </form>
+      <section id="order-preview" aria-live="polite" hidden></section>
+    </div>
+  </dialog>
+  <p id="shop-status" class="shop-status" role="status"></p>
 </body>
 </html>
